@@ -1,0 +1,31 @@
+HƯỚNG DẪN ĐƯA TRANG LÊN GITHUB PAGES (miễn phí, link vĩnh viễn)
+Nên làm trên máy tính, khoảng 5 phút.
+
+1) Giải nén file .zip. Bạn sẽ có: index.html, pinyin-pro.js, t2cn.js, thư mục assets (10 file) và file này.
+
+2) Vào https://github.com → Sign up (nếu chưa có tài khoản) → đăng nhập.
+
+3) Bấm dấu + góc trên phải → New repository
+   - Repository name: hsk1   (chữ thường, không dấu, không cách)
+   - Chọn Public
+   - Bấm Create repository
+
+4) Ở trang repo vừa tạo, bấm dòng chữ "uploading an existing file".
+   Mở thư mục đã giải nén, chọn TẤT CẢ bên trong (index.html, pinyin-pro.js, t2cn.js và cả thư mục assets)
+   rồi kéo thả vào trang GitHub. Chờ thanh tải chạy xong (khoảng 25 MB).
+   Lưu ý: kéo các file BÊN TRONG, không kéo cả thư mục ngoài cùng — index.html phải nằm ngay ở gốc repo.
+   Bấm nút xanh Commit changes.
+
+5) Bấm tab Settings (của repo) → menu trái chọn Pages
+   - Source: Deploy from a branch
+   - Branch: main   /(root)   → Save
+
+6) Chờ 1–3 phút, tải lại trang Settings → Pages sẽ hiện:
+   "Your site is live at https://TÊN-TÀI-KHOẢN.github.io/hsk1/"
+   Đó là link vĩnh viễn, mở được trên mọi điện thoại / máy tính.
+
+Mẹo
+- Điện thoại: mở link bằng Chrome/Safari → menu → "Thêm vào màn hình chính" để có biểu tượng như ứng dụng.
+- Cập nhật sau này: vào repo → Add file → Upload files → kéo file mới đè lên → Commit changes.
+- Đừng mở index.html trực tiếp từ máy (file://): video YouTube sẽ không chạy. Hãy dùng link github.io.
+- Tiến độ học và thư viện bài hát lưu trong trình duyệt của từng máy. Chuyển máy: ⚙️ Cài đặt → Sao lưu tiến độ → dán mã ở máy kia.
