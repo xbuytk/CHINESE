@@ -558,6 +558,10 @@ nav.modes{grid-template-columns:repeat(8,minmax(0,1fr))}
 .sgchip{display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;min-height:0;line-height:1.25}
 .sgchip .zh{font-size:1.2rem}.sgchip small{font-size:.78rem;color:var(--ac)}.sgchip i{font-size:.75rem;font-style:normal;opacity:.8;max-width:9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sgchip.hsk{border-color:var(--ok)}.sgchip.saved{background:var(--warn-soft,#fff3d9)}
+.prb,.sp.prb{background:var(--ac)!important;color:#fff!important;border-color:transparent!important}
+.prb-demo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:.85rem}
+.prcall{border:2px solid var(--ac)}.trcard textarea{font-size:1.05rem;margin:6px 0}.trres{margin-top:10px;padding:10px;border-radius:14px;background:var(--soft2);border:1px solid var(--bd)}
+.trvi{font-size:1.2rem;font-weight:600;margin:4px 0 8px}.trmore{margin-top:10px}.trmore summary{cursor:pointer;font-weight:600}.trhist{display:flex;flex-direction:column;gap:6px;margin:8px 0}.trhist button{text-align:left;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -1187,7 +1191,7 @@ function vocabRows(l){
     const ctx=findContext(w[0],l.n);
     return `<div class="vrow"><div class="hz zh" onclick="openWord('${esc(w[0])}')" title="Xem chi tiết & thứ tự nét">${esc(w[0])}</div>
      <div class="meta"><span class="py">${esc(w[1])}</span><span class="pos">${esc(w[2])}</span>${star?'<span class="star" title="Từ vượt cấp (超纲词) trong sách">★ vượt cấp</span>':''}${PIC[w[0]]?`<span style="font-size:1.3rem">${picH(w[0])}</span>`:''}${srs[w[0]]?'<span class="chip ok">đang ôn</span>':''}${pb[w[0]]!=null?`<span class="chip ${pb[w[0]]>=85?'ok':pb[w[0]]<60?'bad':''}" title="Điểm phát âm cao nhất">🎙️ ${pb[w[0]]}</span>`:''}</div>
-     <div class="acts">${spBtn(w[0])}<button class="sp" title="Đọc & chấm phát âm" onclick="pronOpen(${reg({zh:w[0],py:w[1],vi})})">🎙️</button><button class="sp" title="Thêm vào ôn tập" onclick="srsAdd(['${esc(w[0])}'])">＋</button></div>
+     <div class="acts">${spBtn(w[0])}<button class="sp prb" title="Đọc & chấm phát âm" onclick="pronOpen(${reg({zh:w[0],py:w[1],vi})})">🎙️</button><button class="sp" title="Thêm vào ôn tập" onclick="srsAdd(['${esc(w[0])}'])">＋</button></div>
      <div class="vi">${esc(vi)}</div>
      ${ctx?`<div class="ex">📌 <span class="zh">${esc(ctx.zh)}</span> <button class="small ghost" onclick="sayR(${reg(ctx.zh)})">🔊</button> <span class="vi">— ${esc(ctx.vi||'')}</span></div>`:''}</div>`;
   }).join('');
@@ -1197,7 +1201,8 @@ function filterVocab(v){ VQ=v; const b=$('#vlist'); if(b){ REG=REG||[]; b.innerH
 function ttsX(t){return t.replace(/……/g,'').replace(/\([^)\u3400-\u9fff]*\)/g,'').replace(/[^\u3400-\u9fff，。？！、]+/g,' ').replace(/\s+/g,' ').trim();}
 function tabVocab(l){
   const groups={}; l.x.forEach(x=>{(groups[x[3]||'Mở rộng']=groups[x[3]||'Mở rộng']||[]).push(x)});
-  return visTools()+`<div class="tools"><button class="primary" onclick="sayR(${reg(l.v.map(w=>w[0]))})">▶ Đọc lần lượt ${l.v.length} từ</button><button onclick="srsAdd(${esc(JSON.stringify(l.v.map(w=>w[0])))})">🧠 Thêm vào ôn tập</button><button onclick="fcGo('v')">🃏 Thẻ từ</button><button onclick="fcGo('x')">🃏 Thẻ mở rộng</button><button onclick="fcGo('all')">🃏 Tất cả</button></div>
+  return visTools()+`<div class="card prcall"><h3>🎙️ Tập đọc từ vựng – máy chấm đúng / sai</h3><p class="note">Bấm nút <span class="prb-demo">🎙️</span> màu đỏ cạnh mỗi từ để đọc từ đó, hoặc làm bài kiểm tra đọc 10 từ của bài. Máy chấm từng âm tiết: đúng âm, đúng thanh hay chưa, và cho nghe lại giọng bạn.</p><div class="tools"><button class="primary" onclick="spStartLesson()">▶ Kiểm tra đọc 10 từ Bài ${l.n}</button></div></div>
+  <div class="tools"><button class="primary" onclick="sayR(${reg(l.v.map(w=>w[0]))})">▶ Đọc lần lượt ${l.v.length} từ</button><button onclick="srsAdd(${esc(JSON.stringify(l.v.map(w=>w[0])))})">🧠 Thêm vào ôn tập</button><button onclick="fcGo('v')">🃏 Thẻ từ</button><button onclick="fcGo('x')">🃏 Thẻ mở rộng</button><button onclick="fcGo('all')">🃏 Tất cả</button></div>
   <div class="card"><h3>📖 Từ mới trong giáo trình (生词) · ${l.v.length} từ</h3>
    <p class="note">Danh sách khớp 100% với mục 生词 và 词语表 của sách. ★ = từ vượt cấp (超纲词). Bấm vào chữ Hán để xem thứ tự nét và các câu ví dụ.</p>
    <input type="search" style="width:100%" placeholder="🔍 Tìm theo chữ Hán, pinyin (gõ không dấu cũng được) hoặc nghĩa…" value="${esc(VQ)}" oninput="filterVocab(this.value)">
@@ -1277,11 +1282,12 @@ function tabSpeaking(l){
    <li><b>Nhại chậm 🐢:</b> nghe tốc độ 0.6× và đọc đuổi theo từng âm tiết.</li>
    <li><b>Nói cùng lúc ×3:</b> phát lặp 3 lần, nói đồng thời với giọng mẫu.</li>
    <li><b>Tự nói & ghi âm:</b> ẩn pinyin/nghĩa, tự nói, ghi âm rồi nghe lại so với giọng mẫu. Bấm 🎙️ ở mỗi câu để máy chấm từng âm tiết.</li></ol>
-   <div class="tools"><button class="${REC.on?'bad':'primary'}" onclick="recToggle()">${REC.on?'⏹ Dừng ghi âm':'🎙 Ghi âm giọng của tôi'}</button>${REC.url&&!REC.on?`<audio controls src="${REC.url}"></audio>`:''}<span class="note">Bản ghi chỉ nằm trên máy bạn, không gửi đi đâu.</span></div></div>
+   <div class="tools"><button class="${REC.on?'bad':'primary'}" onclick="recToggle()">${REC.on?'⏹ Dừng ghi âm':'🎙 Ghi âm giọng của tôi'}</button>${REC.url&&!REC.on?`<audio controls src="${REC.url}"></audio>`:''}<span class="note">Bản ghi chỉ nằm trên máy bạn, không gửi đi đâu.</span></div>
+   <div class="rx-fb good" style="margin-top:10px"><b>🎙️ Muốn máy chấm đọc đúng hay sai?</b> Bấm nút <span class="prb-demo">🎙️</span> màu đỏ ở cuối mỗi câu bên dưới: nghe mẫu → đọc → máy chấm từng âm tiết (xanh đúng · vàng sai thanh · đỏ sai âm).<div class="tools"><button class="primary" onclick="spStartLesson()">▶ Kiểm tra đọc từ vựng Bài ${l.n}</button></div></div></div>
   ${(l.s||[]).map(sc=>`<div class="card"><h3>🗣️ Tình huống · ${esc(sc[0])}</h3><p class="note">${esc(sc[1])}</p><div class="tools"><button onclick="sayR(${reg(sc[2].map(x=>x[0]))})">▶ Nghe cả tình huống</button></div>
-   ${sc[2].map((r,i)=>`<div class="line ${i%2?'B':''}"><div class="who">Mẫu ${i+1}</div><div class="body"><div class="zh">${esc(r[0])}</div><div class="py">${esc(r[1])}</div><div class="vi note">${esc(r[2])}</div></div><div class="acts"><button onclick="sayR(${reg(r[0])},1)">▶</button><button onclick="sayR(${reg(r[0])},0.6)">🐢</button><button onclick="sayR(${reg(r[0])},0.8,3)">×3</button><button title="Đọc & chấm" onclick="pronOpen(${reg({zh:r[0],py:r[1],vi:r[2]})})">🎙️</button></div></div>`).join('')}</div>`).join('')}
+   ${sc[2].map((r,i)=>`<div class="line ${i%2?'B':''}"><div class="who">Mẫu ${i+1}</div><div class="body"><div class="zh">${esc(r[0])}</div><div class="py">${esc(r[1])}</div><div class="vi note">${esc(r[2])}</div></div><div class="acts"><button onclick="sayR(${reg(r[0])},1)">▶</button><button onclick="sayR(${reg(r[0])},0.6)">🐢</button><button onclick="sayR(${reg(r[0])},0.8,3)">×3</button><button class="prb" title="Đọc & chấm" onclick="pronOpen(${reg({zh:r[0],py:r[1],vi:r[2]})})">🎙️</button></div></div>`).join('')}</div>`).join('')}
   <div class="card"><h3>🎧 Kho câu shadowing Bài ${l.n} · ${pack.length} câu</h3><div class="tools"><button onclick="sayR(${reg(pack.map(x=>x.zh))})">▶ Phát toàn bộ</button></div>
-   ${pack.map((r,i)=>`<div class="line ${i%2?'B':''}"><div class="who">${esc(r.tag)}</div><div class="body"><div class="zh">${esc(r.zh)}</div><div class="py">${esc(r.py)}</div><div class="vi note">${esc(r.vi)}</div></div><div class="acts"><button onclick="sayR(${reg(r.zh)},1)">▶</button><button onclick="sayR(${reg(r.zh)},0.6)">🐢</button><button onclick="sayR(${reg(r.zh)},0.8,3)">×3</button><button title="Đọc & chấm" onclick="pronOpen(${reg({zh:r.zh,py:r.py,vi:r.vi})})">🎙️</button></div></div>`).join('')}</div>
+   ${pack.map((r,i)=>`<div class="line ${i%2?'B':''}"><div class="who">${esc(r.tag)}</div><div class="body"><div class="zh">${esc(r.zh)}</div><div class="py">${esc(r.py)}</div><div class="vi note">${esc(r.vi)}</div></div><div class="acts"><button onclick="sayR(${reg(r.zh)},1)">▶</button><button onclick="sayR(${reg(r.zh)},0.6)">🐢</button><button onclick="sayR(${reg(r.zh)},0.8,3)">×3</button><button class="prb" title="Đọc & chấm" onclick="pronOpen(${reg({zh:r.zh,py:r.py,vi:r.vi})})">🎙️</button></div></div>`).join('')}</div>
   ${l.tw?`<div class="card"><h3>😛 Câu luyện phát âm (跟读绕口令)</h3><div class="tools"><button onclick="sayR(${reg(l.tw.map(r=>r[0]))})">▶ Nghe</button><button onclick="sayR(${reg(l.tw.map(r=>r[0]).join(''))},0.6,3)">🐢 Chậm ×3</button></div><div class="tw">${l.tw.map(r=>`<div><span class="zh">${esc(r[0])}</span><br><span class="py" style="font-size:.95rem">${esc(r[1])}</span> <span class="note">${esc(r[2])}</span></div>`).join('')}</div></div>`:''}`;
 }
 
@@ -1681,11 +1687,11 @@ function dictRows(){
   let list=WORDS.filter(w=>(!n||w.lessons.includes(n))&&(!pos||w.senses.some(s=>s.pos===pos)));
   if(q) list=list.filter(w=>(w.zh+' '+plain(w.py)+' '+plain(w.py).replace(/\s/g,'')+' '+plain(w.senses.map(s=>s.vi).join(' '))).toLowerCase().includes(q));
   list.sort((a,b)=>plain(a.py).localeCompare(plain(b.py)));
-  return `<p class="note">${list.length} từ</p>`+list.map(w=>`<div class="vrow"><div class="hz zh" onclick="openWord('${esc(w.zh)}')">${esc(w.zh)}</div><div class="meta"><span class="py">${esc(w.py)}</span><span class="pos">${esc(uniq(w.senses.map(s=>s.pos)).join(' / '))}</span>${w.lessons.map(lessonBadge).join(' ')}${w.star?'<span class="star">★</span>':''}</div><div class="acts">${spBtn(w.zh)}<button class="sp" onclick="srsAdd(['${esc(w.zh)}'])" title="Thêm vào ôn tập">＋</button></div><div class="vi">${esc(uniq(w.senses.map(s=>s.vi)).join('; '))}</div></div>`).join('');
+  return `<p class="note">${list.length} từ trong giáo trình${S.dq.trim()?` · <button class="small" onclick="trGo(${jsq(S.dq.trim())});$('#trCard').scrollIntoView({behavior:'smooth'})">🌐 Dịch “${esc(S.dq.trim())}” bằng máy</button>`:''}</p>`+list.map(w=>`<div class="vrow"><div class="hz zh" onclick="openWord('${esc(w.zh)}')">${esc(w.zh)}</div><div class="meta"><span class="py">${esc(w.py)}</span><span class="pos">${esc(uniq(w.senses.map(s=>s.pos)).join(' / '))}</span>${w.lessons.map(lessonBadge).join(' ')}${w.star?'<span class="star">★</span>':''}</div><div class="acts">${spBtn(w.zh)}<button class="sp" onclick="srsAdd(['${esc(w.zh)}'])" title="Thêm vào ôn tập">＋</button></div><div class="vi">${esc(uniq(w.senses.map(s=>s.vi)).join('; '))}</div></div>`).join('');
 }
 function renderDict(){
   const poss=uniq(WORDS.flatMap(w=>w.senses.map(s=>s.pos))).sort();
-  return `<div class="card"><h3>🔎 Từ điển giáo trình · ${WORDS.length} từ + ${Object.keys(PN).length} danh từ riêng</h3>
+  return trCard()+`<div class="card"><h3>🔎 Từ điển giáo trình · ${WORDS.length} từ + ${Object.keys(PN).length} danh từ riêng</h3>
    <p class="note">Khớp với 词语表 cuối sách (gồm cả từ vượt cấp ★). Gõ chữ Hán, pinyin (có hoặc không dấu, vd “xuexiao”) hoặc nghĩa tiếng Việt.</p>
    <div class="tools" style="flex-wrap:wrap"><input type="search" style="flex:1 1 240px" placeholder="Tìm: 学校 / xuexiao / trường học" value="${esc(S.dq)}" oninput="S.dq=this.value;REG=[];$('#drows').innerHTML=dictRows()">
    <select onchange="S.dl=this.value;render()"><option value="0">Tất cả bài</option>${L.map(l=>`<option value="${l.n}" ${+S.dl===l.n?'selected':''}>Bài ${l.n}</option>`).join('')}</select>
@@ -2916,7 +2922,7 @@ function sgDraw(){
   if(!window.pinyinPro){ box.innerHTML='<p class="note">⏳ Đang tải bộ phiên âm…</p>'; return; }
   const L=sgLines();
   box.innerHTML=L.map((l,i)=>l.text?`<div class="sgl" id="sgl${i}">${l.t!=null?`<button class="sgtime" onclick="sgSeek(${i})">${fmtT(l.t)}</button>`:''}${sgLineHtml(l.text,i,o)}
-    <div class="sgbtn"><button class="sp" onclick="sgSay(${i},1)" aria-label="Nghe">🔊</button><button class="sp" onclick="sgSay(${i},.5)" aria-label="Nghe chậm">🐢</button>${c.vid&&l.t!=null?`<button class="sp ${SG.loop===i?'on':''}" onclick="sgLoop(${i})" aria-label="Lặp dòng">🔁</button>`:''}${hasZh(l.text)?`<button class="sp" onclick="sgLineWords(${i})" aria-label="Từ vựng dòng này" title="Từ vựng dòng này">📚</button><button class="sp" onclick="pronOpen({zh:${jsq(l.text)},vi:${jsq(sgVi(l.text)||'')}})" aria-label="Đọc & chấm" title="Đọc & chấm">🎙️</button>`:''}</div>
+    <div class="sgbtn"><button class="sp" onclick="sgSay(${i},1)" aria-label="Nghe">🔊</button><button class="sp" onclick="sgSay(${i},.5)" aria-label="Nghe chậm">🐢</button>${c.vid&&l.t!=null?`<button class="sp ${SG.loop===i?'on':''}" onclick="sgLoop(${i})" aria-label="Lặp dòng">🔁</button>`:''}${hasZh(l.text)?`<button class="sp" onclick="sgLineWords(${i})" aria-label="Từ vựng dòng này" title="Từ vựng dòng này">📚</button><button class="sp prb" onclick="pronOpen({zh:${jsq(l.text)},vi:${jsq(sgVi(l.text)||'')}})" aria-label="Đọc & chấm" title="Đọc & chấm">🎙️</button>`:''}</div>
     ${o.vi&&hasZh(l.text)?`<div class="sgvi" onclick="sgTrEdit(${i})" title="Bấm để sửa bản dịch">${sgVi(l.text)!=null?esc(sgVi(l.text)):SG.trBusy?'<span class="note">⏳ đang dịch…</span>':'<span class="note">(chưa có bản dịch — bấm để tự nhập)</span>'}</div>`:''}</div>`:'<div class="sgsp"></div>').join('');
   SG_CUR=-2;
   if(o.vi&&!SG.trBusy&&sgNeedTr().length) sgTranslate();
@@ -3285,7 +3291,7 @@ const sgInBook=zh=>sgBook().some(x=>x.zh===zh);
 function sgBookAdd(zh,ex,silent){ if(!zh) return 0; const b=sgBook(); if(b.some(x=>x.zh===zh)) return 0; const w={zh,py:DICT[zh]?DICT[zh].py:sgPyW(zh),vi:sgWM(zh)||'',ex:ex||'',exvi:ex?(sgVi(ex)||''):'',song:SG.cur?(SG.cur.title||''):'',t:Date.now()};
   b.unshift(w); store.set('sgBook',b.slice(0,800)); if(DICT[zh]) srsAdd([zh]); if(!silent){ toast('⭐ Đã lưu “'+zh+'” vào Sổ từ bài hát'); sgRedrawWords(); } return 1; }
 function sgBookDel(zh){ store.set('sgBook',sgBook().filter(x=>x.zh!==zh)); sgRedrawWords(); if(SG.book&&!SG.wq) render(); }
-function sgRedrawWords(){ if($('#sgLW')) sgLWDraw(); else if($('#sgLW1')&&SG.ws) sgWordSheet(SG.ws.zh,SG.ws.i); if(SG.quiz&&SG.quiz.voc&&!$('#sheet')) render(); }
+function sgRedrawWords(){ if($('#trCard')&&S.mode==='dict') trDraw(); if($('#sgLW')) sgLWDraw(); else if($('#sgLW1')&&SG.ws) sgWordSheet(SG.ws.zh,SG.ws.i); if(SG.quiz&&SG.quiz.voc&&!$('#sheet')) render(); }
 
 /* ---------- sheet: từ vựng của một dòng ---------- */
 function sgLineWords(i){ SG.lw=i; sheet(`<div id="sgLW"></div>`); sgLWDraw(); }
@@ -3377,6 +3383,79 @@ function sgBookHtml(){
 }
 /* thoát bài hát thì xoá trạng thái kiểm tra */
 { const _b=sgBack; sgBack=function(){ SG.wq=null; return _b.apply(this,arguments); }; }
+
+</script>
+<script>
+/* =====================================================================
+   🌐 DỊCH NHANH NGAY TRONG TỪ ĐIỂN (Việt ⇄ Trung)
+   - Gõ hoặc nói (micro) → dịch bằng Google Dịch (dự phòng MyMemory).
+   - Kết quả tiếng Trung có pinyin tô màu thanh, tách từ + nghĩa từng từ,
+     nghe, đọc & chấm phát âm, lưu từ vào Sổ từ, lịch sử dịch.
+   ===================================================================== */
+let TR={src:'',dir:store.get('trDir','auto'),out:null,busy:false,listen:false};
+async function trAny(text,sl,tl){
+  try{ const j=await sgFetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+encodeURIComponent(text),12000);
+    return {t:(j&&j[0]||[]).map(x=>x&&x[0]||'').join('').trim(),src:j&&j[2]||sl}; }
+  catch(e){ const lp=(sl==='auto'?(hasZh(text)?'zh-CN':'vi'):sl)+'%7C'+tl;
+    const j=await sgFetch('https://api.mymemory.translated.net/get?langpair='+lp+'&q='+encodeURIComponent(text),12000);
+    return {t:sgUnesc((j.responseData&&j.responseData.translatedText)||'').trim(),src:sl}; }
+}
+function trDirOf(text){ if(TR.dir==='vi2zh') return ['vi','zh-CN']; if(TR.dir==='zh2vi') return ['zh-CN','vi']; return hasZh(text)?['zh-CN','vi']:['vi','zh-CN']; }
+async function trGo(text){
+  const box=$('#trIn'); text=(text!=null?text:(box?box.value:TR.src)).trim(); TR.src=text; if(!text){ toast('Hãy gõ hoặc nói câu cần dịch'); return; }
+  if(box) box.value=text;
+  const [sl,tl]=trDirOf(text); TR.busy=true; TR.out=null; trDraw();
+  try{ const r=await trAny(text,sl,tl); if(!r.t) throw 0;
+    const zh=tl==='zh-CN'?toSimp(r.t):toSimp(text), vi=tl==='zh-CN'?text:r.t;
+    TR.out={src:text,res:r.t,zh,vi,toZh:tl==='zh-CN'};
+    const h=store.get('trHist',[]).filter(x=>x.src!==text); h.unshift({src:text,res:r.t,toZh:tl==='zh-CN'}); store.set('trHist',h.slice(0,30));
+  }catch(e){ TR.out={err:1}; }
+  TR.busy=false; trDraw();
+  if(TR.out&&TR.out.zh) sgFillMeanings(sgWordsOf(TR.out.zh).map(w=>w.zh),()=>trDraw());
+}
+function trSetDir(d){ TR.dir=d; store.set('trDir',d); trDraw(); }
+function trSwap(){ if(!TR.out||TR.out.err) return; const t=TR.out.res; TR.dir=TR.out.toZh?'zh2vi':'vi2zh'; store.set('trDir',TR.dir); trGo(t); }
+function trMic(){
+  if(!PR_SR){ toast('Trình duyệt này không nhận giọng nói — hãy dùng Chrome hoặc Safari.'); return; }
+  if(TR.listen&&TR.sr){ try{ TR.sr.stop(); }catch(e){} return; }
+  const lang=TR.dir==='zh2vi'?'zh-CN':TR.dir==='vi2zh'?'vi-VN':(TR.micZh?'zh-CN':'vi-VN');
+  let r; try{ speechSynthesis.cancel(); r=new PR_SR(); }catch(e){ toast('Không mở được micro.'); return; }
+  TR.sr=r; r.lang=lang; r.interimResults=true; r.maxAlternatives=1; TR.listen=true; trDraw();
+  r.onresult=e=>{ const t=[...e.results].map(x=>x[0].transcript).join(''); const b=$('#trIn'); if(b) b.value=t; TR.src=t; if(e.results[e.results.length-1].isFinal){ TR.heardFinal=t; } };
+  r.onerror=e=>toast(prErrMsg(e.error));
+  r.onend=()=>{ TR.listen=false; TR.sr=null; trDraw(); if(TR.heardFinal){ const t=TR.heardFinal; TR.heardFinal=null; trGo(t); } };
+  try{ r.start(); }catch(e){ TR.listen=false; trDraw(); }
+}
+function trCopy(t){ try{ navigator.clipboard.writeText(t); toast('Đã sao chép'); }catch(e){ toast('Không sao chép được'); } }
+function trExt(kind){ const t=TR.src||($('#trIn')||{}).value||''; const zh=hasZh(t);
+  const u={g:`https://translate.google.com/?sl=${zh?'zh-CN':'vi'}&tl=${zh?'vi':'zh-CN'}&text=${encodeURIComponent(t)}&op=translate`,
+    b:`https://fanyi.baidu.com/#${zh?'zh/vie':'vie/zh'}/${encodeURIComponent(t)}`,
+    h:`https://hanzii.net/search/word/${encodeURIComponent(t)}?hl=vi`,
+    m:`https://www.mdbg.net/chinese/dictionary?wdqb=${encodeURIComponent(t)}`}[kind];
+  window.open(u,'_blank','noopener'); }
+function trCard(){ return `<div class="card trcard" id="trCard">${trInner()}</div>`; }
+function trDraw(){ const c=$('#trCard'); if(c) c.innerHTML=trInner(); }
+function trInner(){
+  const o=TR.out, d=TR.dir, H=store.get('trHist',[]);
+  let res='';
+  if(TR.busy) res='<p class="note">⏳ Đang dịch…</p>';
+  else if(o&&o.err) res='<div class="rx-fb badc">Chưa dịch được — cần có mạng. Thử lại, hoặc mở bằng ứng dụng khác ở dưới.</div>';
+  else if(o){ const W=sgWordsOf(o.zh), o2=sgOpt();
+    res=`<div class="trres"><div class="note">${o.toZh?'🇨🇳 Tiếng Trung':'🇻🇳 Tiếng Việt'}</div>
+      ${o.toZh?`<div class="sglines" style="--sgs:1.05"><div class="sgl">${sgLineHtml(o.zh,-1,{...o2,zh:1,py:1,col:1})}</div></div>`:`<div class="trvi">${esc(o.res)}</div>`}
+      ${!o.toZh?`<div class="note">Câu gốc: </div><div class="sglines" style="--sgs:1"><div class="sgl">${sgLineHtml(o.zh,-1,{...o2,zh:1,py:1,col:1})}</div></div>`:''}
+      <div class="tools"><button onclick="speak(${jsq(o.zh)},.8)">🔊 Nghe tiếng Trung</button><button onclick="speak(${jsq(o.zh)},.5)">🐢 Chậm</button><button class="primary" onclick="pronOpen({zh:${jsq(o.zh)},vi:${jsq(o.vi)}})">🎙️ Tập đọc & chấm</button><button onclick="trCopy(${jsq(o.res)})">📋 Chép</button><button onclick="trSwap()">⇄ Dịch ngược</button></div>
+      ${W.length?`<h4>📚 Từng từ trong câu</h4><div class="sgwl">${W.map(w=>sgWRow(w,o.zh)).join('')}</div>`:''}</div>`; }
+  return `<h3>🌐 Dịch nhanh Việt ⇄ Trung</h3>
+   <p class="note">Gõ hoặc bấm 🎙️ để nói — dịch ngay trong trang, có pinyin, nghĩa từng từ, nghe và tập đọc. Không cần mở ứng dụng khác.</p>
+   <div class="tools">${[['auto','Tự nhận'],['vi2zh','Việt → Trung'],['zh2vi','Trung → Việt']].map(([k,t])=>`<button class="small ${d===k?'on':''}" onclick="trSetDir('${k}')">${t}</button>`).join('')}
+    ${d==='auto'?`<button class="small" onclick="TR.micZh=!TR.micZh;trDraw()">Nói bằng: ${TR.micZh?'🇨🇳 tiếng Trung':'🇻🇳 tiếng Việt'}</button>`:''}</div>
+   <textarea id="trIn" rows="3" style="width:100%" placeholder="Ví dụ: Bạn tên là gì? / 你叫什么名字？" oninput="TR.src=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();trGo()}">${esc(TR.src)}</textarea>
+   <div class="tools"><button class="primary" onclick="trGo()">🌐 Dịch</button><button class="${TR.listen?'bad pr-mic on':''}" onclick="trMic()">${TR.listen?'⏹ Đang nghe… bấm để dừng':'🎙️ Nói để nhập'}</button>${TR.src?`<button class="ghost" onclick="TR.src='';TR.out=null;trDraw()">✕ Xoá</button>`:''}</div>
+   ${res}
+   <details class="trmore"><summary>Mở bằng ứng dụng / trang dịch khác</summary><div class="tools"><button class="small" onclick="trExt('g')">Google Dịch ↗</button><button class="small" onclick="trExt('b')">Baidu 百度翻译 ↗</button><button class="small" onclick="trExt('h')">Hanzii ↗</button><button class="small" onclick="trExt('m')">MDBG ↗</button></div><p class="note">Các trang này mở ở tab mới (họ không cho nhúng vào trang khác). Trên điện thoại đã cài app, link Google Dịch thường tự mở bằng app.</p></details>
+   ${H.length?`<details class="trmore"><summary>🕘 Đã dịch gần đây (${H.length})</summary><div class="trhist">${H.slice(0,15).map(h=>`<button class="small" onclick="trGo(${jsq(h.src)})"><span class="${hasZh(h.src)?'zh':''}">${esc(h.src)}</span> → <span class="${hasZh(h.res)?'zh':''}">${esc(h.res)}</span></button>`).join('')}</div><button class="small ghost" onclick="store.set('trHist',[]);trDraw()">Xoá lịch sử</button></details>`:''}`;
+}
 
 </script>
 </body></html>
