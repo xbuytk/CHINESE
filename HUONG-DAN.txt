@@ -1,7 +1,8 @@
 HƯỚNG DẪN ĐƯA TRANG LÊN GITHUB PAGES (miễn phí, link vĩnh viễn)
 Nên làm trên máy tính, khoảng 5 phút.
 
-1) Giải nén file .zip. Bạn sẽ có: index.html, pinyin-pro.js, t2cn.js, thư mục assets (10 file) và file này.
+1) Các file của trang: index.html, zhwords.js, pinyin-pro.js, t2cn.js, a1.js … a10.js và file này.
+   (zhwords.js là file MỚI — từ điển tách từ dùng cho phần học từ vựng theo lời bài hát.)
 
 2) Vào https://github.com → Sign up (nếu chưa có tài khoản) → đăng nhập.
 
@@ -11,9 +12,8 @@ Nên làm trên máy tính, khoảng 5 phút.
    - Bấm Create repository
 
 4) Ở trang repo vừa tạo, bấm dòng chữ "uploading an existing file".
-   Mở thư mục đã giải nén, chọn TẤT CẢ bên trong (index.html, pinyin-pro.js, t2cn.js và cả thư mục assets)
-   rồi kéo thả vào trang GitHub. Chờ thanh tải chạy xong (khoảng 25 MB).
-   Lưu ý: kéo các file BÊN TRONG, không kéo cả thư mục ngoài cùng — index.html phải nằm ngay ở gốc repo.
+   Chọn TẤT CẢ các file ở bước 1 rồi kéo thả vào trang GitHub. Chờ thanh tải chạy xong (khoảng 25 MB).
+   Lưu ý: index.html phải nằm ngay ở gốc repo (không nằm trong thư mục con).
    Bấm nút xanh Commit changes.
 
 5) Bấm tab Settings (của repo) → menu trái chọn Pages
@@ -21,11 +21,16 @@ Nên làm trên máy tính, khoảng 5 phút.
    - Branch: main   /(root)   → Save
 
 6) Chờ 1–3 phút, tải lại trang Settings → Pages sẽ hiện:
-   "Your site is live at https://TÊN-TÀI-KHOẢN.github.io/hsk1/"
+   "Your site is live at https://TÊN-TÀI-KHOẢN.github.io/TÊN-REPO/"
    Đó là link vĩnh viễn, mở được trên mọi điện thoại / máy tính.
+
+CẬP NHẬT BẢN MỚI (khi đã có repo)
+- Vào repo → Add file → Upload files → kéo index.html và zhwords.js vào (tự ghi đè file cũ) → Commit changes.
+- Chờ 1–3 phút, mở link github.io và tải lại trang.
 
 Mẹo
 - Điện thoại: mở link bằng Chrome/Safari → menu → "Thêm vào màn hình chính" để có biểu tượng như ứng dụng.
-- Cập nhật sau này: vào repo → Add file → Upload files → kéo file mới đè lên → Commit changes.
-- Đừng mở index.html trực tiếp từ máy (file://): video YouTube sẽ không chạy. Hãy dùng link github.io.
-- Tiến độ học và thư viện bài hát lưu trong trình duyệt của từng máy. Chuyển máy: ⚙️ Cài đặt → Sao lưu tiến độ → dán mã ở máy kia.
+- Đừng mở index.html trực tiếp từ máy (file://): video YouTube, micro và dịch lời sẽ không chạy. Hãy dùng link github.io.
+- Chấm phát âm (nút 🎙️): dùng Chrome hoặc Safari, cần có mạng, lần đầu bấm "Cho phép" dùng micro.
+- Lời dịch tiếng Việt và nghĩa từ trong bài hát do máy dịch (cần mạng), được lưu lại trong máy; bấm vào dòng dịch hoặc ✏️ để sửa.
+- Tiến độ học, thư viện bài hát và Sổ từ bài hát lưu trong trình duyệt của từng máy. Chuyển máy: ⚙️ Cài đặt → Sao lưu tiến độ → dán mã ở máy kia.
